@@ -8,4 +8,8 @@ The best place to start learning about bitjws-sockjs-server is to read the [Requ
 
 ### MVP Beta (v 0.2.0)
 
-The MVP Beta will build on the MVP to create a more stable and feature-complete service. This means listening for user registrations, managing record ownership and permissions, and swapping out Redis for AMQP.
+The MVP Beta will build on the MVP to create a more stable and feature-complete service. This means listening for user registrations, managing record ownership and permissions.
+
+### Redis (v 0.3.0)
+
+This release will have one major update: swapping out redis for AMQP.
