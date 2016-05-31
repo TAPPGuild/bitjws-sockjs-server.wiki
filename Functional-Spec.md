@@ -1,7 +1,6 @@
-This websocket server will publish notifications to subscribed users. Users will be required to authenticate using bitjws when subscribing to a channel.
+# Authentication
 
-Notifications will be read from a message queue, and should be able to originate from a number of publishers. At first the message queue will be AMQP and after Redis. The publishers are likely but not always going to be instances of [flask-bitjws](https://github.com/deginner/flask-bitjws) servers.
+Users will be required to subscribe to a channel by making a signed bitjws request using the 'GET' message format. For example, if a User wishes to subscribe to their balance channel for [desw](https://github.com/deginner/desw), then they would sign a bitjws message as if sending to the Get Balance REST endpoint, but instead send the message to the bitjws-sockjs-server. The server then checks incoming notications to see if they are balance updates for that User, and publishes them to the User's channel, if so.
 
-![bitjws-sockjs-server overview](http://i.imgur.com/WwsfkV6.jpg)
 
-This server is expected to handle authentication, and therefore needs to be aware of Users as well as ownership of records. To do this, it should cache that data locally. A registration/configuration process should be worked out whereby notification publishers can share User authentication data with the sockjs server.
+
